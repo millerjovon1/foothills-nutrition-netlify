@@ -1,3 +1,12 @@
+/* 
+ * DESIGN PHILOSOPHY: Tennessee Cabin Warmth
+ * Southern Heritage / Warm Cabin Aesthetic
+ * Colors: Dark Brown #3d3428, Warm Gold #a08c5b, Cream #faf8f4, White #ffffff
+ * Fonts: Playfair Display (headings), Lora (body)
+ * Minimum body font: 18px for accessibility / older readers
+ * ADA compliant: high contrast, visible focus rings, semantic HTML
+ */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -40,77 +49,49 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Brand colors */
+  --color-bark: oklch(0.26 0.025 55);
+  --color-gold: oklch(0.60 0.07 75);
+  --color-cream: oklch(0.98 0.01 80);
+  --color-warm-white: oklch(1 0 0);
+  --color-light-gold: oklch(0.92 0.03 80);
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
+  --radius: 0.5rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
+  --foreground: oklch(0.26 0.025 55);
+  --card: oklch(0.99 0.005 80);
+  --card-foreground: oklch(0.26 0.025 55);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
+  --popover-foreground: oklch(0.26 0.025 55);
+  --primary: oklch(0.26 0.025 55);
+  --primary-foreground: oklch(0.98 0.01 80);
+  --secondary: oklch(0.92 0.03 80);
+  --secondary-foreground: oklch(0.26 0.025 55);
+  --muted: oklch(0.96 0.01 80);
+  --muted-foreground: oklch(0.45 0.025 55);
+  --accent: oklch(0.60 0.07 75);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
-}
-
-.dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --border: oklch(0.88 0.02 75);
+  --input: oklch(0.88 0.02 75);
+  --ring: oklch(0.60 0.07 75);
+  --chart-1: oklch(0.60 0.07 75);
+  --chart-2: oklch(0.50 0.07 75);
+  --chart-3: oklch(0.40 0.07 75);
+  --chart-4: oklch(0.30 0.07 75);
+  --chart-5: oklch(0.70 0.07 75);
+  --sidebar: oklch(0.26 0.025 55);
+  --sidebar-foreground: oklch(0.98 0.01 80);
+  --sidebar-primary: oklch(0.60 0.07 75);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.35 0.025 55);
+  --sidebar-accent-foreground: oklch(0.98 0.01 80);
+  --sidebar-border: oklch(0.35 0.025 55);
+  --sidebar-ring: oklch(0.60 0.07 75);
 }
 
 @layer base {
@@ -119,39 +100,61 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
   }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.2;
+    color: oklch(0.26 0.025 55);
+  }
+  
+  /* ADA: Visible focus rings */
+  :focus-visible {
+    outline: 3px solid oklch(0.60 0.07 75);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  
+  /* ADA: Skip to main content link */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    background: oklch(0.26 0.025 55);
+    color: oklch(0.98 0.01 80);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    z-index: 9999;
+    text-decoration: none;
+    border-radius: 0 0 4px 0;
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+  
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
   [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
-  a[href],
-  select:not(:disabled),
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled) {
+  a[href] {
     @apply cursor-pointer;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -162,16 +165,319 @@
 
   @media (min-width: 640px) {
     .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1280px;
     }
+  }
+  
+  /* Double-rule decorative element from logo */
+  .double-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: oklch(0.60 0.07 75);
+  }
+  .double-rule::before,
+  .double-rule::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, transparent, oklch(0.60 0.07 75), transparent);
+    border-top: 1px solid oklch(0.60 0.07 75);
+    border-bottom: 1px solid oklch(0.60 0.07 75);
+    padding-top: 2px;
+  }
+  
+  /* Section heading with double-rule underline */
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: oklch(0.26 0.025 55);
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: oklch(0.60 0.07 75);
+    margin-top: 0.5rem;
+    border-radius: 2px;
+  }
+  
+  /* Wood texture band */
+  .wood-band {
+    background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-wood-texture-ayDqTvWbPxYwXxe7XmBoWf.webp');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .wood-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: oklch(0.26 0.025 55 / 0.72);
+  }
+  .wood-band > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Cream band */
+  .cream-band {
+    background-color: oklch(0.98 0.01 80);
+  }
+  
+  /* Card hover effect */
+  .drink-card {
+    background: white;
+    border: 1px solid oklch(0.88 0.02 75);
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .drink-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px oklch(0.26 0.025 55 / 0.12);
+    border-color: oklch(0.60 0.07 75);
+  }
+  
+  /* Gold button */
+  .btn-gold {
+    background-color: oklch(0.60 0.07 75);
+    color: white;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+    border-radius: 0.375rem;
+    border: 2px solid oklch(0.60 0.07 75);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+    min-height: 48px; /* ADA: minimum touch target */
+  }
+  .btn-gold:hover {
+    background-color: oklch(0.50 0.07 75);
+    border-color: oklch(0.50 0.07 75);
+    transform: translateY(-1px);
+  }
+  .btn-gold:focus-visible {
+    outline: 3px solid oklch(0.26 0.025 55);
+    outline-offset: 3px;
+  }
+  
+  /* Outline button */
+  .btn-outline-dark {
+    background-color: transparent;
+    color: oklch(0.26 0.025 55);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+    border-radius: 0.375rem;
+    border: 2px solid oklch(0.26 0.025 55);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .btn-outline-dark:hover {
+    background-color: oklch(0.26 0.025 55);
+    color: oklch(0.98 0.01 80);
+  }
+  
+  /* Outline button on dark/wood background */
+  .btn-outline-light {
+    background-color: transparent;
+    color: white;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+    border-radius: 0.375rem;
+    border: 2px solid white;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .btn-outline-light:hover {
+    background-color: white;
+    color: oklch(0.26 0.025 55);
+  }
+  
+  /* Fade-up animation */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease forwards;
+  }
+  
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+  .animate-delay-400 { animation-delay: 0.4s; }
+  .animate-delay-500 { animation-delay: 0.5s; }
+  
+  /* Nav link */
+  .nav-link {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: oklch(0.26 0.025 55);
+    text-decoration: none;
+    padding: 0.5rem 0.25rem;
+    position: relative;
+    transition: color 0.2s ease;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: oklch(0.60 0.07 75);
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover {
+    color: oklch(0.60 0.07 75);
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .nav-link.active {
+    color: oklch(0.60 0.07 75);
+  }
+  .nav-link.active::after {
+    width: 100%;
+  }
+  
+  /* Category pill */
+  .category-pill {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    border: 2px solid oklch(0.88 0.02 75);
+    background: white;
+    color: oklch(0.45 0.025 55);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .category-pill:hover {
+    border-color: oklch(0.60 0.07 75);
+    color: oklch(0.60 0.07 75);
+  }
+  .category-pill.active {
+    background: oklch(0.26 0.025 55);
+    border-color: oklch(0.26 0.025 55);
+    color: white;
+  }
+  
+  /* Price badge */
+  .price-badge {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: oklch(0.60 0.07 75);
+    font-size: 1.1rem;
+  }
+  
+  /* Hours table */
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid oklch(0.88 0.02 75);
+    font-size: 1rem;
+  }
+  .hours-row:last-child {
+    border-bottom: none;
+  }
+  .hours-day {
+    font-weight: 600;
+    color: oklch(0.26 0.025 55);
+    min-width: 120px;
+  }
+  .hours-time {
+    color: oklch(0.45 0.025 55);
+  }
+  
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(320px, 85vw);
+    height: 100vh;
+    background: oklch(0.26 0.025 55);
+    z-index: 1000;
+    transition: right 0.3s ease;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+  }
+  .mobile-menu.open {
+    right: 0;
+  }
+  .mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: oklch(0 0 0 / 0.5);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-menu-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
