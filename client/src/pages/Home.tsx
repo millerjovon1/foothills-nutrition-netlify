@@ -9,10 +9,15 @@ import { useState, useEffect, useRef } from "react";
 import { menuCategories, hours } from "@/lib/menuData";
 
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fnlogo-removebg_1bd9059b.png";
-const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-hero-bg-8xBwTzj8XmfqJrLtBk48nV.webp";
-const DRINKS_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-drinks-hero-gJPRHGvm2b9s6dMc8tNBWD.webp";
-const SHAKES_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-shakes-mD864GjHui2S5mVkZSSiFX.webp";
-const STOREFRONT_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-storefront-oHFZ7KZZSZzsEda5nMU6jj.webp";
+// Real business photos — warm-graded
+const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-seating-with-person_94997def.png";
+const INTERIOR_MENU_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-interior-menu_969be107.jpg";
+const INTERIOR_SOUR_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-interior-sour_4b15b9ec.jpg";
+const INTERIOR_MERCH_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-interior-merch_12ac45f8.jpg";
+const SPRING_MENU_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-spring-menu_53289b1b.jpg";
+const STOREFRONT_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-seating-enhanced_667c53e9.jpg";
+const DRINKS_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-interior-menu_969be107.jpg";
+const SHAKES_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-interior-sour_4b15b9ec.jpg";
 const ORDER_URL = "https://foothills-nutrition-maryville.cloveronline.com/menu/all";
 const FACEBOOK_URL = "https://www.facebook.com/p/Foothills-Nutrition-61569730843122/";
 const INSTAGRAM_URL = "https://www.instagram.com/foothillsnutrition/";
@@ -314,7 +319,7 @@ function HeroSection() {
           inset: 0,
           backgroundImage: `url(${HERO_BG})`,
           backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundPosition: "60% center",
         }}
       />
       {/* Overlay — light enough to see image, dark enough for text contrast */}
@@ -323,7 +328,7 @@ function HeroSection() {
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(135deg, oklch(1 0 0 / 0.88) 0%, oklch(0.98 0.01 80 / 0.80) 50%, oklch(1 0 0 / 0.70) 100%)",
+          background: "linear-gradient(105deg, oklch(0.98 0.01 80 / 0.92) 0%, oklch(0.97 0.01 80 / 0.82) 45%, oklch(1 0 0 / 0.30) 100%)",
         }}
       />
 
@@ -451,7 +456,7 @@ function AboutSection() {
             <div style={{ position: "relative" }}>
               <img
                 src={STOREFRONT_IMG}
-                alt="Foothills Nutrition storefront in Downtown Maryville, Tennessee"
+                alt="Cozy seating area inside Foothills Nutrition with high-top tables and large windows"
                 style={{
                   width: "100%",
                   height: "420px",
@@ -523,8 +528,8 @@ function DrinksSection() {
       price: "From $8",
       description: "200mg caffeine, zero sugar, thermogenic fat burner with vitamins B6 & B12. Over 30 flavors to choose from!",
       icon: "🍵",
-      img: DRINKS_IMG,
-      imgAlt: "Colorful loaded teas in clear cups on a rustic wood surface",
+      img: INTERIOR_MENU_IMG,
+      imgAlt: "Foothills Nutrition interior showing the full menu board on the wood-paneled wall",
       highlight: "Most Popular",
     },
     {
@@ -541,8 +546,8 @@ function DrinksSection() {
       price: "From $9",
       description: "Dairy free, 24–27g plant-based protein, low sugar & low carb. A delicious, nutritious meal in a cup.",
       icon: "🥤",
-      img: SHAKES_IMG,
-      imgAlt: "Three protein meal replacement shakes on a rustic wooden table with mountain view",
+      img: INTERIOR_SOUR_IMG,
+      imgAlt: "Foothills Nutrition interior with sour menu board and merchandise display",
       highlight: "Dairy Free",
     },
     {
@@ -1313,6 +1318,100 @@ function Footer() {
   );
 }
 
+// Photo Gallery Section
+function PhotoGallery() {
+  const photos = [
+    { src: INTERIOR_MENU_IMG, alt: "Foothills Nutrition full menu board on warm wood-paneled wall with product display", caption: "Our Full Menu" },
+    { src: INTERIOR_SOUR_IMG, alt: "Sour menu chalkboard and merchandise shelves inside Foothills Nutrition", caption: "Seasonal Specials" },
+    { src: INTERIOR_MERCH_IMG, alt: "Local trucker hats and merchandise on rustic wood shelves at Foothills Nutrition", caption: "Local Gear & Gifts" },
+    { src: SPRING_MENU_IMG, alt: "Spring menu chalkboard with seasonal drink names at Foothills Nutrition", caption: "Spring Menu" },
+  ];
+
+  return (
+    <section
+      aria-labelledby="gallery-heading"
+      style={{ padding: "5rem 0", background: "oklch(1 0 0)" }}
+    >
+      <div className="container">
+        <RevealDiv>
+          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <p style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, color: "oklch(0.60 0.07 75)", fontSize: "0.95rem", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "0.75rem" }}>
+              Inside the Shop
+            </p>
+            <h2
+              id="gallery-heading"
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 800,
+                fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+                color: "oklch(0.26 0.025 55)",
+                marginBottom: "0.75rem",
+              }}
+            >
+              Come See Us in Maryville
+            </h2>
+            <PineDivider />
+          </div>
+        </RevealDiv>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "1.25rem",
+          }}
+          role="list"
+          aria-label="Photos of Foothills Nutrition interior"
+        >
+          {photos.map((photo, i) => (
+            <RevealDiv key={photo.src} delay={i * 80}>
+              <figure
+                role="listitem"
+                style={{
+                  margin: 0,
+                  borderRadius: "0.5rem",
+                  overflow: "hidden",
+                  boxShadow: "0 6px 24px oklch(0.26 0.025 55 / 0.10)",
+                  border: "1px solid oklch(0.88 0.02 75)",
+                  background: "oklch(0.97 0.01 80)",
+                }}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{
+                    width: "100%",
+                    height: "240px",
+                    objectFit: "cover",
+                    display: "block",
+                    transition: "transform 0.4s ease",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.04)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                />
+                <figcaption
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontWeight: 600,
+                    fontSize: "0.95rem",
+                    color: "oklch(0.45 0.025 55)",
+                    padding: "0.75rem 1rem",
+                    textAlign: "center",
+                    letterSpacing: "0.03em",
+                  }}
+                >
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            </RevealDiv>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -1329,6 +1428,7 @@ export default function Home() {
         <DrinksSection />
         <MenuSection />
         <WoodCTA />
+        <PhotoGallery />
         <LocationSection />
       </main>
 
