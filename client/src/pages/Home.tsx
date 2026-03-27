@@ -8,7 +8,7 @@
 import { useState, useEffect, useRef } from "react";
 import { menuCategories, hours } from "@/lib/menuData";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fnlogo_67d0c762.jpg";
+const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fnlogo-removebg_1bd9059b.png";
 const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-hero-bg-8xBwTzj8XmfqJrLtBk48nV.webp";
 const DRINKS_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-drinks-hero-gJPRHGvm2b9s6dMc8tNBWD.webp";
 const SHAKES_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/93694548/o6EweUK9sDth8wvgG4wGjw/fn-shakes-mD864GjHui2S5mVkZSSiFX.webp";
@@ -92,8 +92,8 @@ function Navbar({ onOrderClick }: { onOrderClick: () => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -107,6 +107,7 @@ function Navbar({ onOrderClick }: { onOrderClick: () => void }) {
 
   return (
     <>
+      {/* Logo overflows above the header — needs overflow:visible on header */}
       <header
         role="banner"
         style={{
@@ -115,27 +116,40 @@ function Navbar({ onOrderClick }: { onOrderClick: () => void }) {
           left: 0,
           right: 0,
           zIndex: 100,
-          background: scrolled ? "white" : "white",
+          background: "white",
           boxShadow: scrolled ? "0 2px 16px oklch(0.26 0.025 55 / 0.12)" : "0 1px 0 oklch(0.88 0.02 75)",
           transition: "box-shadow 0.3s ease",
+          overflow: "visible",
         }}
       >
-        <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.75rem 1rem" }}>
-          {/* Logo */}
-          <a href="#home" aria-label="Foothills Nutrition — Go to homepage" style={{ display: "flex", alignItems: "center", gap: "0.75rem", textDecoration: "none" }}>
+        <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.5rem 1rem", overflow: "visible" }}>
+          {/* Logo — overflows header when not scrolled, shrinks on scroll */}
+          <a
+            href="#home"
+            aria-label="Foothills Nutrition — Go to homepage"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              textDecoration: "none",
+              flexShrink: 0,
+              /* Push logo upward so it overflows the header */
+              marginTop: scrolled ? "0" : "-28px",
+              transition: "margin-top 0.4s cubic-bezier(0.4,0,0.2,1)",
+              zIndex: 101,
+              position: "relative",
+            }}
+          >
             <img
               src={LOGO_URL}
               alt="Foothills Nutrition logo"
-              style={{ height: "64px", width: "64px", objectFit: "contain", borderRadius: "4px" }}
+              style={{
+                height: scrolled ? "64px" : "120px",
+                width: scrolled ? "64px" : "120px",
+                objectFit: "contain",
+                transition: "height 0.4s cubic-bezier(0.4,0,0.2,1), width 0.4s cubic-bezier(0.4,0,0.2,1)",
+                filter: "drop-shadow(0 2px 8px oklch(0.26 0.025 55 / 0.18))",
+              }}
             />
-            <div style={{ display: "none" }}>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: "1.25rem", color: "oklch(0.26 0.025 55)", lineHeight: 1.1 }}>
-                FOOTHILLS
-              </span>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, fontSize: "0.85rem", color: "oklch(0.60 0.07 75)", letterSpacing: "0.15em", display: "block" }}>
-                NUTRITION
-              </span>
-            </div>
           </a>
 
           {/* Desktop Nav */}
@@ -202,7 +216,7 @@ function Navbar({ onOrderClick }: { onOrderClick: () => void }) {
         aria-hidden={!menuOpen}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <img src={LOGO_URL} alt="Foothills Nutrition" style={{ height: "56px", width: "56px", objectFit: "contain", borderRadius: "4px", filter: "brightness(1.1)" }} />
+          <img src={LOGO_URL} alt="Foothills Nutrition" style={{ height: "56px", width: "56px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
           <button
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation menu"
@@ -313,7 +327,7 @@ function HeroSection() {
         }}
       />
 
-      <div className="container" style={{ position: "relative", zIndex: 1, paddingTop: "120px", paddingBottom: "80px" }}>
+      <div className="container" style={{ position: "relative", zIndex: 1, paddingTop: "160px", paddingBottom: "80px" }}>
         <div style={{ maxWidth: "680px" }}>
           {/* Badge */}
           <div
@@ -1160,7 +1174,7 @@ function Footer() {
             <img
               src={LOGO_URL}
               alt="Foothills Nutrition"
-              style={{ height: "72px", width: "72px", objectFit: "contain", borderRadius: "4px", marginBottom: "1rem", filter: "brightness(1.05)" }}
+              style={{ height: "88px", width: "88px", objectFit: "contain", marginBottom: "1rem", filter: "brightness(0) invert(1) drop-shadow(0 2px 6px oklch(0 0 0 / 0.3))" }}
             />
             <p style={{ fontFamily: "'Lora', serif", fontSize: "0.95rem", lineHeight: 1.7, color: "oklch(0.75 0.01 80)", maxWidth: "240px" }}>
               Healthy drinks crafted with care in Downtown Maryville, TN. Your daily dose of happy!
